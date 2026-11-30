@@ -5,3 +5,9 @@ output "Microstep MSI MP225V PE0M015303433" {
     position x=0 y=0
     variable-refresh-rate on-demand=true
 }
+output "PNP(HJW) MACROSILICON 0x00038544" {
+    mode "640x480@59.940"
+    scale 1.0
+    transform "normal"
+    position x=0 y=0
+}

@@ -66,10 +66,10 @@ index = 1
 input_path = '~/.config/matugen/templates/fuzzel.ini'
 output_path = '~/.config/fuzzel/colors.ini'
 
-[templates.swaync]
-input_path = "~/.config/matugen/templates/swaync.css"
-output_path = "~/.config/swaync/colors.css"
-post_hook = "swaync-client -rs"
+#[templates.swaync]
+#input_path = "~/.config/matugen/templates/swaync.css"
+#output_path = "~/.config/swaync/colors.css"
+#post_hook = "swaync-client -rs"
 
 [templates.freesmlauncher]
 input_path = '~/.config/matugen/templates/freesmlauncher.json'

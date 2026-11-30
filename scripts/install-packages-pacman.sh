@@ -15,7 +15,7 @@ PACKAGES=(
     "jq"
     "libsecret"
     "paru"
-    "vim"
+    "gvim"
 
     # Terminal apps
     "eza"

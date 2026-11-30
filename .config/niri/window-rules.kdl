@@ -30,14 +30,23 @@ window-rule {
 // Games
 window-rule {
     match app-id="^steam_app"
+    variable-refresh-rate true
+    //variable-refresh-rate "fullscreen-only"
+    //open-maximized-to-edges true
     //open-fullscreen true
+    open-floating true
+    focus-ring {
+        active-color "#ff0000"
+    }
 }
 
 // Picture in picture
 window-rule {
     match app-id="^zen$" title="^Picture-in-Picture$"
     open-floating true
-    default-floating-position x=16 y=16 relative-to="top-right"
+    default-floating-position x=16 y=16 relative-to="top-left"
+    //default-column-width { fixed 480; }
+    //default-window-height { fixed 270; }
 }
 
 // Steam notification
