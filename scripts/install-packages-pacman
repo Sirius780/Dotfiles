@@ -10,12 +10,16 @@ PACKAGES=(
 
     # System packages
     "base-devel"
+    "img2pdf"
     "git"
+    "gvim"
     "fuzzel"
     "jq"
     "libsecret"
     "paru"
-    "gvim"
+    "unrar"
+    "unzip"
+    "zip"
 
     # Terminal apps
     "eza"
@@ -58,6 +62,7 @@ PACKAGES=(
     "adw-gtk-theme"
     "cliphist"
     "fuzzel"
+    "gnome-disk-utility"
     "matugen"
     "niri"
     "qtcurve"
