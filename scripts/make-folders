@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+# Stops the scripts if it fails
+set -e
+
+# Creates the xdg folders
+xdg-user-dirs-update
+
+# Creates my other folders
+mkdir -p ~/Games
+mkdir -p ~/Proton
+mkdir -p ~/Torrents
+mkdir -p ~/Wallpapers
