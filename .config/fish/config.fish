@@ -14,17 +14,23 @@ command -v zoxide &> /dev/null && zoxide init fish --cmd cd | source
 
 # Uses yazi to move between directories
 function y
-	set tmp (mktemp -t "yazi-cwd.XXXXXX")
-	command yazi $argv --cwd-file="$tmp"
-	if read -z cwd < "$tmp"; and [ -n "$cwd" ]; and [ "$cwd" != "$PWD" ]
-		builtin cd -- "$cwd"
-	end
-	rm -f -- "$tmp"
+    set tmp (mktemp -t "yazi-cwd.XXXXXX")
+    command yazi $argv --cwd-file="$tmp"
+    if read -z cwd < "$tmp"; and [ -n "$cwd" ]; and [ "$cwd" != "$PWD" ]
+        builtin cd -- "$cwd"
+        end
+        rm -f -- "$tmp"
+end
+
+# Updates de history 
+function sync_history --on-event fish_preexec
+    history save
 end
 
 # Calls that function with Ctrl + y
 function fish_user_key_bindings
-	bind \cy 'y; commandline -f repaint'
+    bind up 'history merge; up-or-search'
+    bind ctrl-y 'y; commandline -f repaint'
 end
 
 # Abbrs
