@@ -4,7 +4,7 @@ if status is-interactive
 set -g fish_greeting ""
 
 # Sets vim as default
-set -gx EDITOR vim 
+set -gx EDITOR nvim 
 
 # en ingle que el doblaje eh malisimo
 set -gx LC_MESSAGES C.utf8

@@ -33,8 +33,8 @@ window-rule {
     variable-refresh-rate true
     //variable-refresh-rate "fullscreen-only"
     //open-maximized-to-edges true
-    //open-fullscreen true
-    open-floating true
+    open-fullscreen true
+    //open-floating true
     focus-ring {
         active-color "#ff0000"
     }
@@ -45,6 +45,15 @@ window-rule {
     match app-id="^zen$" title="^Picture-in-Picture$"
     open-floating true
     default-floating-position x=16 y=16 relative-to="top-left"
+    //default-column-width { fixed 480; }
+    //default-window-height { fixed 270; }
+}
+
+// Picture in picture (Discord)
+window-rule {
+    match app-id="^discord$"
+    exclude title=" - Discord$"
+    open-floating true
     //default-column-width { fixed 480; }
     //default-window-height { fixed 270; }
 }

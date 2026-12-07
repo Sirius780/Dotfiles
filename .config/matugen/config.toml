@@ -67,9 +67,14 @@ input_path = '~/.config/matugen/templates/fuzzel.ini'
 output_path = '~/.config/fuzzel/colors.ini'
 
 #[templates.swaync]
-#input_path = "~/.config/matugen/templates/swaync.css"
-#output_path = "~/.config/swaync/colors.css"
-#post_hook = "swaync-client -rs"
+#input_path = '~/.config/matugen/templates/swaync.css'
+#output_path = '~/.config/swaync/colors.css'
+#post_hook = 'swaync-client -rs'
+
+[templates.neovim]
+input_path = '~/.config/matugen/templates/nvim-colors.json'
+output_path = '~/.cache/matugen/nvim-colors.json'
+post_hook = 'pkill -SIGUSR1 nvim'
 
 [templates.freesmlauncher]
 input_path = '~/.config/matugen/templates/freesmlauncher.json'
