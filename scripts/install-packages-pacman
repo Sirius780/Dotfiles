@@ -50,7 +50,6 @@ PACKAGES=(
     "thunar-archive-plugin"
     "thunar-volman"
     "tumbler"
-    "xdg-terminal-exec"
 
     # Gaming
     "faugus-launcher"
@@ -70,6 +69,8 @@ PACKAGES=(
     "ttf-jetbrains-mono-nerd"
     "vimix-cursors"
 
+    # Neovim
+    "tree-sitter-cli"
 )
 
 # Synchronizes repositories and installs packages

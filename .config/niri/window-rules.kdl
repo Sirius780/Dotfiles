@@ -1,3 +1,7 @@
+// ============================================================================
+// General
+// ============================================================================
+
 // All windows
 window-rule {
     geometry-corner-radius 2
@@ -8,6 +12,12 @@ window-rule {
         blur true
         xray false
     }
+}
+
+// Aplications open-maximized
+window-rule {
+  match app-id="^discord$"
+  open-maximized true
 }
 
 // Aplications floating
@@ -21,41 +31,29 @@ window-rule {
     open-floating true
 }
 
-// Steam client
-window-rule {
-    match app-id="^steam$" title="^Steam$"
-    open-maximized true
-}
-
-// Games
+// Games/Proton
 window-rule {
     match app-id="^steam_app"
-    variable-refresh-rate true
+    //variable-refresh-rate true
     //variable-refresh-rate "fullscreen-only"
     //open-maximized-to-edges true
     open-fullscreen true
-    //open-floating true
+    open-floating false
     focus-ring {
         active-color "#ff0000"
     }
 }
 
-// Picture in picture
-window-rule {
-    match app-id="^zen$" title="^Picture-in-Picture$"
-    open-floating true
-    default-floating-position x=16 y=16 relative-to="top-left"
-    //default-column-width { fixed 480; }
-    //default-window-height { fixed 270; }
-}
+// ============================================================================
+// Per app settings
+// ============================================================================
 
-// Picture in picture (Discord)
+// ##### Steam ########################
+
+// Steam client
 window-rule {
-    match app-id="^discord$"
-    exclude title=" - Discord$"
-    open-floating true
-    //default-column-width { fixed 480; }
-    //default-window-height { fixed 270; }
+    match app-id="^steam$" title="^Steam$"
+    open-maximized true
 }
 
 // Steam notification
@@ -63,4 +61,26 @@ window-rule {
     match app-id="^steam$" title=r"^notificationtoasts_\d+_desktop$"
     default-floating-position x=0 y=0 relative-to="bottom-right"
     open-focused false
+}
+
+// ##### Discord ######################
+
+// Picture in picture (Discord)
+window-rule {
+    match app-id="^discord$"
+    exclude title="Discord$"
+    open-floating true
+    default-column-width { fixed 480; }
+    default-window-height { fixed 270; }
+}
+
+// ##### Zen browser ##################
+
+// Picture in picture (zen)
+window-rule {
+    match app-id="^zen$" title="^Picture-in-Picture$"
+    open-floating true
+    default-floating-position x=16 y=16 relative-to="top-left"
+    //default-column-width { fixed 480; }
+    //default-window-height { fixed 270; }
 }
