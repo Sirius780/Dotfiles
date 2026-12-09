@@ -10,6 +10,7 @@ return {
       "json",
       "yaml",
       "toml",
+      "kdl",
       "css",
       "python",
       "html",
