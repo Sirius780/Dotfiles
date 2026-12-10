@@ -10,6 +10,7 @@ AUR_PACKAGES=(
     "ludusavi-bin"
     "cmd-polkit-git"
     "sonora-bin"
+    "pdfarranger-git"
     "pinapp"
     "appimage-thumbnailer"
     "freesmlauncher-bin"
