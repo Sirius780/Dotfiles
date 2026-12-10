@@ -16,6 +16,7 @@ window-rule {
 
 // Aplications open-maximized
 window-rule {
+  match app-id="^zen$"
   match app-id="^discord$"
   open-maximized true
 }
@@ -36,7 +37,6 @@ window-rule {
     match app-id="^steam_app"
     //variable-refresh-rate true
     //variable-refresh-rate "fullscreen-only"
-    //open-maximized-to-edges true
     open-fullscreen true
     open-floating false
     focus-ring {
