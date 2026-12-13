@@ -20,7 +20,17 @@ git ls-files | while IFS= read -r file; do
     for patern in "${IGNORE[@]}"; do
         [[ "$file" == $patern ]] && continue 2
     done
-    # Creates the folder and then the link
+    # Creates the folder and then the link inside
+    echo "Creating symbolic link: $HOME/$file -> $PWD/$file"
     mkdir -p "$HOME/$(dirname "$file")"
     ln -sf "$PWD/$file" "$HOME/$file"
+done
+
+# Searches for broken links and empty folders in $HOME and deletes them
+find "$HOME" -maxdepth 4 -type l ! -exec test -e {} \; -print | while IFS= read -r broken_link; do
+    if [[ "$(readlink "$broken_link")" == "$PWD/"* ]]; then
+        echo "Deleting broken link: $broken_link"
+        rm "$broken_link"
+        rmdir -p "$(dirname "$broken_link")" 2>/dev/null || true
+    fi
 done
