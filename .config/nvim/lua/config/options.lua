@@ -8,11 +8,11 @@ vim.cmd("syntax off")
 
 vim.opt.cursorline = false    -- 
 vim.opt.termguicolors = true  -- Enables the use of 24 colors instead of the termianl ones
-vim.opt.scrolloff = 4          -- Lines before the border X
-vim.opt.sidescrolloff = 16     -- Lines before the border Y
-vim.opt.wrap = false           -- Makes the rows fold
-vim.opt.showmode = true        -- Hides "-- INSERT --"
-vim.opt.cmdheight = -0          -- Hides the whole bar
+vim.opt.scrolloff = 4         -- Lines before the border Y
+vim.opt.sidescrolloff = 4     -- Lines before the border X
+vim.opt.wrap = false          -- Makes the rows fold
+vim.opt.showmode = true       -- Hides "-- INSERT --"
+vim.opt.cmdheight = -0        -- Hides the whole bar
 
 -- Format =====================================================================
 
@@ -37,7 +37,7 @@ vim.opt.splitbelow = true      -- Sets default split direction to bottom
 -- change later ===============================================================
 
 vim.opt.mouse = "a"               -- Enables mouse in all modes
-vim.opt.clipboard = "unnamedplus" -- Share clipboard with host
+--vim.opt.clipboard = "unnamedplus" -- Share clipboard with host
 vim.opt.undofile = true           -- Writes undo history to disk
 vim.opt.swapfile = false          -- Disables swapfiles
 vim.opt.backup = false            -- Disables backups on write
