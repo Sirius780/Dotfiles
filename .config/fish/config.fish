@@ -41,6 +41,6 @@ abbr -a gs git status
 abbr -a gc --set-cursor 'git commit -m "%"'
 abbr -a gca --set-cursor 'git commit -am "%"'
 abbr -a gp git push
-abbr -a ga git addi
+abbr -a ga git add
 
 end
