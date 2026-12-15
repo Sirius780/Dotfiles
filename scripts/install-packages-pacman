@@ -17,6 +17,7 @@ PACKAGES=(
     "jq"
     "libsecret"
     "paru"
+    "sbctl",
     "unrar"
     "unzip"
     "zip"
