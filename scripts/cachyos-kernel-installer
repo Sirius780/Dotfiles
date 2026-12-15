@@ -18,6 +18,8 @@ fi
 # Injects the config in the necessary file
 echo "Configuring mkinitcpio for the new kernel..."
 sudo tee /etc/mkinitcpio.d/linux-cachyos.preset > /dev/null << 'EOF'
+### This was writen by Sirius708@proton.me
+
 ALL_kver="/boot/vmlinuz-linux-cachyos"
 PRESETS=('default')
 default_uki="/boot/EFI/Linux/arch-linux-cachyos.efi"
@@ -26,9 +28,11 @@ EOF
 # Injects the systemd-boot config
 echo "Configuring systemd-boot..."
 sudo tee /boot/loader/loader.conf > /dev/null << 'EOF'
+### This was writen by Sirius708@proton.me
+
 default arch-linux-cachyos.efi
 auto-firmware yes
-editor yes
+editor no
 timeout 0
 EOF
 
