@@ -12,7 +12,7 @@ sudo mkdir -p /etc/kernel
 if [ ! -s /etc/kernel/cmdline ]; then
     echo "Creating /etc/kernel/cmdline..."
     ROOT_UUID=$(findmnt -n -o UUID /)
-    echo "root=UUID=${ROOT_UUID} rw rootflags=subvol=@ loglevel=3 quiet" > /etc/kernel/cmdline
+    echo "root=UUID=${ROOT_UUID} zswap.enabled=0 rw rootflags=subvol=@ loglevel=3 quiet" | sudo tee /etc/kernel/cmdline > /dev/null
 fi
 
 # Injects the config in the necessary file
