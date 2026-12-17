@@ -27,6 +27,7 @@ drm_exec
 drm_panel_backlight_quirks
 drm_suballoc_helper
 drm_ttm_helper
+dummy
 encrypted_keys
 fat
 ff_memless
@@ -49,6 +50,7 @@ k10temp
 kvm
 kvm_amd
 libphy
+loop
 lz4hc_compress
 mac_hid
 mdio_bus
@@ -125,3 +127,4 @@ xt_mark
 xt_MASQUERADE
 xt_tcpudp
 zram
+prueba_detector_eclipse
