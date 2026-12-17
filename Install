@@ -1,0 +1,175 @@
+#!/usr/bin/env bash
+set -e
+
+# ==============================================================================
+# 1. CONFIGURATION & AUTO-DISCOVERY
+# ==============================================================================
+SCRIPTS_DIR="$(dirname "$(readlink -f "$0")")/scripts"
+
+FILES=()
+NAMES=()
+DESCRIPTIONS=()
+
+# Read all files from scripts/ sorted naturally (01-..., 02-..., etc.)
+while IFS= read -r filepath; do
+    filename=$(basename "$filepath")
+    
+    # Strip numeric prefix for display (e.g., "01-cachyos-repo" -> "cachyos-repo")
+    clean_name="${filename#[0-9][0-9]-}"
+    
+    # Extract description from "# DESC: ..." comment inside each script
+    desc=$(grep -m1 '^# DESC:' "$filepath" | sed 's/^# DESC:[[:space:]]*//' || true)
+
+    FILES+=("$filepath")
+    NAMES+=("$clean_name")
+    DESCRIPTIONS+=("$desc")
+done < <(find "$SCRIPTS_DIR" -maxdepth 1 -type f | sort -V)
+
+# ==============================================================================
+# 2. ANSI COLORS & STATE
+# ==============================================================================
+CYAN='\033[36m'
+GREEN='\033[32m'
+GRAY='\033[90m'
+RESET='\033[0m'
+CLEAR_LINE='\033[K'
+
+CURSOR=0
+TOTAL=${#FILES[@]}
+SELECTED=()
+
+# ==============================================================================
+# 3. HELPER FUNCTIONS
+# ==============================================================================
+trap 'tput cnorm' EXIT
+
+move_up() {
+    CURSOR=$(( (CURSOR - 1 + TOTAL) % TOTAL ))
+}
+
+move_down() {
+    CURSOR=$(( (CURSOR + 1) % TOTAL ))
+}
+
+select_all() {
+    for ((i = 0; i < TOTAL; i++)); do
+        SELECTED[i]=1
+    done
+}
+
+deselect_all() {
+    for ((i = 0; i < TOTAL; i++)); do
+        SELECTED[i]=0
+    done
+}
+
+toggle_current() {
+    if [[ ${SELECTED[CURSOR]} -eq 1 ]]; then
+        SELECTED[CURSOR]=0
+    else
+        SELECTED[CURSOR]=1
+    fi
+}
+
+read_key() {
+    local key arrow
+    IFS= read -rsn1 key
+
+    if [[ $key == $'\x1b' ]]; then
+        read -rsn2 -t 0.1 arrow
+        key+="$arrow"
+    fi
+
+    echo "$key"
+}
+
+keep_sudo_alive() {
+    # Ask for sudo password once upfront
+    sudo -v
+
+    # Refresh sudo timestamp in the background until this script exits
+    while true; do
+        sudo -n true
+        sleep 60
+        kill -0 "$$" 2>/dev/null || exit
+    done &
+}
+
+draw_menu() {
+    tput cup 0 0
+    echo -e "Dotfiles Installer ${GRAY}[↑/↓: move | Space: toggle | a/n: all/none | Enter: start | q: quit]${RESET}${CLEAR_LINE}"
+    echo -e "${CLEAR_LINE}"
+
+    for ((i = 0; i < TOTAL; i++)); do
+        local checkbox="□"
+        [[ ${SELECTED[i]} -eq 1 ]] && checkbox="■"
+
+        local desc_text=""
+        [[ -n "${DESCRIPTIONS[i]}" ]] && desc_text="${GRAY}- ${DESCRIPTIONS[i]}${RESET}"
+        
+        local line
+        line=$(printf "%-26s %b" "${NAMES[i]}" "$desc_text")
+
+        if [[ $i -eq $CURSOR ]]; then
+            echo -e "  ${CYAN}❯ ${checkbox} ${line}${RESET}${CLEAR_LINE}"
+        else
+            echo -e "    ${GRAY}${checkbox}${RESET} ${line}${CLEAR_LINE}"
+        fi
+    done
+}
+
+run_selected_scripts() {
+    local any_selected=false
+    for ((i = 0; i < TOTAL; i++)); do
+        [[ ${SELECTED[i]} -eq 1 ]] && any_selected=true
+    done
+
+    if [[ "$any_selected" == false ]]; then
+        clear
+        echo -e "${GRAY}No scripts selected. Exiting...${RESET}"
+        exit 0
+    fi
+
+    clear
+    keep_sudo_alive
+
+    for ((i = 0; i < TOTAL; i++)); do
+        if [[ ${SELECTED[i]} -eq 1 ]]; then
+            echo -e "\n${CYAN}:: Running ${NAMES[i]}...${RESET}"
+            bash "${FILES[i]}"
+        fi
+    done
+
+    echo -e "\n${GREEN}✓ Installation complete.${RESET} Remember to run 'tide configure' to configure fish."
+}
+
+# ==============================================================================
+# 4. MAIN LOOP
+# ==============================================================================
+if [[ $TOTAL -eq 0 ]]; then
+    echo "No scripts found in $SCRIPTS_DIR"
+    exit 1
+fi
+
+deselect_all
+tput civis
+clear
+
+while true; do
+    draw_menu
+    KEY=$(read_key)
+
+    case "$KEY" in
+        $'\x1b[A'|k|K) move_up ;;
+        $'\x1b[B'|j|J) move_down ;;
+        " ")         toggle_current ;;
+        a|A)         select_all ;;
+        n|N)         deselect_all ;;
+        "")          break ;;
+        q|Q)         clear; exit 0 ;;
+    esac
+done
+
+tput cnorm
+run_selected_scripts
+
