@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+
+# Stops the script if it fails
+set -e
+
+# Installing modprobed-db
+sudo pacman -S --needed --noconfirm modprobed-db
+
+# Registers every kernel module that loads succesfully into modprobed-db
+sudo tee /etc/udev/rules.d/99-modprobed-db.rules > /dev/null << 'EOF'
+### Config written by sirius708@proton.me
+ACTION=="add", SUBSYSTEM=="module", RUN+="/usr/bin/bash -c 'USER=$(loginctl list-users --no-legend | awk \"{print \$2; exit}\"); [ -n \"$USER\" ] && /usr/bin/su \"$USER\" -c \"/usr/bin/modprobed-db store\"'"
+EOF
+sudo udevadm control --reload-rules
+
+# Registers every kernel module that fails to load in modprobed-db
+sudo tee /usr/local/bin/modprobe > /dev/null << 'EOF'
+#!/usr/bin/env bash
+### Config written by sirius708@proton.me
+
+/usr/bin/modprobe "$@"
+STATUS=$?
+
+if [ $STATUS -ne 0 ]; then
+    ACTIVE_USER=$(loginctl list-users --no-legend 2>/dev/null | awk '$1 >= 1000 {print $2; exit}')
+    [ -z "$ACTIVE_USER" ] && ACTIVE_USER="${SUDO_USER:-$USER}"
+    USER_HOME=$(getent passwd "$ACTIVE_USER" | cut -d: -f6)
+    DB_PATH="$USER_HOME/.config/modprobed-db/modprobed.db"
+
+    if [ -f "$DB_PATH" ]; then
+        for arg in "$@"; do
+            if [[ "$arg" != -* && "$arg" != *=* ]]; then
+                if ! grep -qxF "$arg" "$DB_PATH" 2>/dev/null; then
+                    echo "$arg" >> "$DB_PATH"
+                    chown "$ACTIVE_USER":"$ACTIVE_USER" "$DB_PATH" 2>/dev/null
+                fi
+            fi
+        done
+    fi
+fi
+
+exit $STATUS
+EOF
+sudo chmod +x /usr/local/bin/modprobe
