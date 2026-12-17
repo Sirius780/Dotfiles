@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+
+# Stops the script if it fails
+set -e
+
+echo "Configuring boot..."
+
+# Creates the necessary directories if they doesnt already exist
+sudo mkdir -p /boot/EFI/Linux
+sudo mkdir -p /etc/kernel
+
+# Writes the system info into /etc/kernel/cmdline
+ROOT_UUID=$(findmnt -n -o UUID /)
+echo "root=UUID=${ROOT_UUID} zswap.enabled=0 rw rootflags=subvol=@ loglevel=3" | sudo tee /etc/kernel/cmdline > /dev/null
+
+# Configures systemd-boot
+sudo tee /boot/loader/loader.conf > /dev/null << 'EOF'
+### Config written by Sirius708@proton.me
+
+default linux-eclipse.efi
+auto-firmware yes
+editor no
+timeout 0
+EOF
+
+# Configures mkinitcpio
+sudo tee /etc/mkinitcpio.conf > /dev/null << 'EOF'
+### Config written by Sirius708@proton.me
+
+MODULES=()
+BINARIES=()
+FILES=()
+
+# Only works for amd and btrfs without LUKS
+HOOKS=(systemd autodetect microcode modconf kms block filesystems)
+
+# If you are using a slow drive change "cat" fot zstd
+COMPRESSION="cat"
+EOF
+
+# Installs sbctl
+sudo pacman -S --needed --noconfirm sbctl
+
+# Creates new keys if they dont already exist
+if [ ! -f /var/lib/sbctl/keys/db/db.key ]; then
+    sudo sbctl create-keys
+fi
+
+# Enrolls the keys (Gigabyte motherboards only)
+sudo sbctl enroll-keys --microsoft
+
+# signs all kernels + systemd-boot
+sudo sbctl sign -s /boot/EFI/systemd/systemd-bootx64.efi
+sudo sbctl sign -s /boot/EFI/BOOT/BOOTX64.EFI
+sudo sbctl sign-all
+
+# creates a hook for updating systemd-boot
+sudo mkdir -p /etc/pacman.d/hooks
+sudo tee /etc/pacman.d/hooks/95-systemd-boot.hook > /dev/null << 'EOF'
+[Trigger]
+Type = Package
+Operation = Upgrade
+Target = systemd
+
+[Action]
+Description = Updating systemd-boot...
+When = PostTransaction
+Exec = /usr/bin/systemctl restart systemd-boot-update.service
+EOF
+
+echo "Secure boot configured successfully!"
