@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+
+# Stops the script if it fails
+set -e
+
+echo "We are going to complile our own kernel now babe!..."
+
+# Creates mkinitcpio preset for this kernel
+if [ ! -s /etc/mkinitcpio.conf.d/linux-eclipse.preset ]; then
+  sudo tee /etc/mkinitcpio.d/linux-eclipse.preset > /dev/null << 'EOF'
+### Config written by Sirius708@proton.me
+
+ALL_kver="/boot/linux-eclipse"
+PRESETS=('default')
+default_uki="/boot/EFI/Linux/linux-eclipse.efi"
+EOF
+fi
+
+# Clones the Cachyos kernels repo
+echo "Fetching Cachyos kernel from github..."
+mkdir -p $HOME/kernel-build && cd $HOME/kernel-build
+git clone https://github.com/CachyOS/linux-cachyos.git && cd linux-cachyos/linux-cachyos-bore
+
+# Keys
+gpg --recv-keys 886DC30D41BCA90F
+
+# Installs build dependencies
+echo "Installing build dependencies..."
+sudo pacman -S --needed --noconfirm base-devel git bc cpio gettext libelf pahole perl python rust rust-bindgen rust-src tar xz zstd clang llvm lld
+
+# Overrides my settings over PKGBUILD
+sed -i 's|^pkgbase=.*|pkgbase=linux-eclipse|' PKGBUILD
+export _cpusched="bore"
+export _processor_opt="native"
+export _use_llvm="thin"
+export _use_lto_suffix="no"
+export _use_gcc_suffix="no"
+export _HZ_ticks="1000"
+export _tickrate="full"
+export _preempt="full"
+export _build_nvidia="no"
+export _build_nvidia_open="no"
+export _build_zfs="no"
+export _makenconfig="no"
+export _localmodcfg="yes"
+export _localmodcfg_path="$HOME/.config/modprobed-db/modprobed.db"
+
+# Compiles the kernel in the background while keeping sudo alive in the main process
+echo "Compiling kernel..."
+yes "" | makepkg -s --noconfirm &
+MAKEPKG_PID=$!
+
+while kill -0 "$MAKEPKG_PID" 2>/dev/null; do
+    sudo -v
+    sleep 60
+done
+
+# Checks if compilation succeeded before installing
+wait "$MAKEPKG_PID"
+
+# Installs the compiled kernel and headers using the active sudo session
+echo "Installing compiled kernel packages..."
+sudo pacman -U --noconfirm *.pkg.tar.zst
+
+# Cleans everything
+cd $HOME && rm -fr kernel-build

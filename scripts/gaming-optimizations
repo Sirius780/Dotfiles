@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+# Stops the script if it fails
+set -e
+
+echo "Installing Cachyos optimizations..."
+
+# Installs Cachyos optimizations and pacman maintenance tools
+sudo pacman -S --needed --noconfirm cachyos-settings pacman-contrib
+
+# Reloads sysctl and udev rules applied by cachyos-settings immediately
+sudo sysctl --system > /dev/null
+sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# disables ananicy-cpp (incompatible with Feral gamemode)
+sudo systemctl disable --now ananicy-cpp.service
+
+# Enables automatic pacman cache cleanup and sdd trim timers
+sudo systemctl enable --now paccache.timer
+sudo systemctl enable --now fstrim.timer
+
+echo "Cachyos optimizations installed successfully!"
