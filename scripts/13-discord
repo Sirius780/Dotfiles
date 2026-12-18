@@ -15,4 +15,3 @@ vencordinstallercli -install install-openasar -branch Stable
 
 # just text
 echo "Discord is now ready to use"
-echo""

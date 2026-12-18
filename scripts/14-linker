@@ -20,10 +20,19 @@ git ls-files | while IFS= read -r file; do
     for patern in "${IGNORE[@]}"; do
         [[ "$file" == $patern ]] && continue 2
     done
+
+    target="$PWD/$file"
+    link="$HOME/$file"
+
+    # Skip if the symlink already exists and points to the exact target
+    if [[ -L "$link" && "$(readlink "$link")" == "$target" ]]; then
+        continue
+    fi
+
     # Creates the folder and then the link inside
-    echo "Creating symbolic link: $HOME/$file -> $PWD/$file"
-    mkdir -p "$HOME/$(dirname "$file")"
-    ln -sf "$PWD/$file" "$HOME/$file"
+    echo "Creating symbolic link: $link -> $target"
+    mkdir -p "$(dirname "$link")"
+    ln -sf "$target" "$link"
 done
 
 # Searches for broken links and empty folders in $HOME and deletes them

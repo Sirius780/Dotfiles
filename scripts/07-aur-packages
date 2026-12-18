@@ -22,5 +22,6 @@ AUR_PACKAGES=(
 )
 
 # Install missing AUR packages automatically
-paru -S "${AUR_PACKAGES[@]}"
-echo ""
+paru -S --needed "${AUR_PACKAGES[@]}"
+
+echo "AUR packages installed successfully!"

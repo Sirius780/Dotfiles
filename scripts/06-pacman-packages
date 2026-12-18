@@ -3,7 +3,7 @@
 # Stops the script if any of the downloads fail
 set -e
 
-echo "Installing system packages..."
+echo "Installing packages..."
 
 # The list of packages including the ones in the cachyos repos
 PACKAGES=(
@@ -75,5 +75,6 @@ PACKAGES=(
 )
 
 # Synchronizes repositories and installs packages
-sudo pacman -Sy "${PACKAGES[@]}"
-echo""
+sudo pacman -S --needed "${PACKAGES[@]}"
+
+echo "Packages Installed successfully!"
