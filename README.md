@@ -2,14 +2,16 @@
 
 > Personal Arch Linux & CachyOS configuration files, custom kernel tweaks, and modular setup scripts.
 
+> [!CAUTION]
+> **Work in Progress — Do Not Use**
+> This repository is currently under active development and is **not ready for general use**. Scripts and configurations may be incomplete or unstable—use at your own risk.
+
 > [!WARNING]
 > **Hardware & System Requirements**
 > These dotfiles and setup scripts are tailored exclusively for **Full AMD** systems (CPU + GPU) using **Btrfs** and **systemd-boot**. Running the installation scripts on NVIDIA/Intel hardware or different partition/bootloader setups may break your system.
 >
 > **Scope & Contributions**
 > Pull requests to improve compatibility are welcome, though please keep in mind that this repository is built primarily for my personal workflow and maintained under my own criteria (and for those who share the same setup and philosophy).
->
-> **Also the installer might be broken right now**
 
 ---
 
@@ -52,4 +54,5 @@ Dotfiles/
 ## License
 
 Distributed under the **GPL-3.0 License**. See `LICENSE` for more information.
+
 
