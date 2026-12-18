@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
+
+# Stops the script if it fails
 set -e
 
-# ==============================================================================
-# 1. CONFIGURATION & AUTO-DISCOVERY
-# ==============================================================================
+# Start =======================================================================
 SCRIPTS_DIR="$(dirname "$(readlink -f "$0")")/scripts"
 
 FILES=()
@@ -25,9 +25,7 @@ while IFS= read -r filepath; do
     DESCRIPTIONS+=("$desc")
 done < <(find "$SCRIPTS_DIR" -maxdepth 1 -type f | sort -V)
 
-# ==============================================================================
-# 2. ANSI COLORS & STATE
-# ==============================================================================
+# Colors and state ============================================================
 CYAN='\033[36m'
 GREEN='\033[32m'
 GRAY='\033[90m'
@@ -38,9 +36,8 @@ CURSOR=0
 TOTAL=${#FILES[@]}
 SELECTED=()
 
-# ==============================================================================
-# 3. HELPER FUNCTIONS
-# ==============================================================================
+# Functions ===================================================================
+
 trap 'tput cnorm' EXIT
 
 move_up() {
@@ -97,7 +94,7 @@ keep_sudo_alive() {
 
 draw_menu() {
     tput cup 0 0
-    echo -e "Dotfiles Installer ${GRAY}[↑/↓: move | Space: toggle | a/n: all/none | Enter: start | q: quit]${RESET}${CLEAR_LINE}"
+    echo -e "Dotfiles Installer ${GRAY}[ ↑/↓: Move | Space: Toggle | A/N: All/None | Enter: Start | Q: Quit ]${RESET}${CLEAR_LINE}"
     echo -e "${CLEAR_LINE}"
 
     for ((i = 0; i < TOTAL; i++)); do
@@ -143,9 +140,8 @@ run_selected_scripts() {
     echo -e "\n${GREEN}✓ Installation complete.${RESET} Remember to run 'tide configure' to configure fish."
 }
 
-# ==============================================================================
-# 4. MAIN LOOP
-# ==============================================================================
+# Main loop ===================================================================
+
 if [[ $TOTAL -eq 0 ]]; then
     echo "No scripts found in $SCRIPTS_DIR"
     exit 1
@@ -172,4 +168,3 @@ done
 
 tput cnorm
 run_selected_scripts
-
