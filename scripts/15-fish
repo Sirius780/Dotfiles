@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+# Stops the script if it fails
+set -e
+
+echo "Getting a cool ass shell..."
+
+# Installs fish and fisher
+sudo pacman -S --needed --noconfirm fish fisher
+
+# Installing fish plugins
+fish -c "fisher install PatrickF1/fzf.fish"
+fish -c "fisher install IlanCosman/tide@v6"
+
+echo "Got it!"

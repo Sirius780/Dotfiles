@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+# Stops the script if it fails
+set -e
+
+echo "Installing the cachyos kernel..."
+
+# Creates mkinitcpio preset for this kernel
+if [ ! -s /etc/mkinitcpio.conf.d/linux-cachyos.preset ]; then
+  sudo tee /etc/mkinitcpio.d/linux-cachyos.preset > /dev/null << 'EOF'
+### Config written by Sirius708@proton.me
+
+ALL_kver="/boot/linux-cachyos"
+PRESETS=('default')
+default_uki="/boot/EFI/Linux/arch-linux-cachyos.efi"
+EOF
+fi
+
+# Installs cachyos standard kernel
+sudo pacman -S --needed --noconfirm linux-cachyos linux-cachyos-headers
+echo "cachyos kernel installed successfully!"
+
+# Deletes vanilla kernel
+echo "Erasing vanilla kernel..."
+sudo pacman -Rns --noconfirm linux 2>/dev/null || true
+sudo pacman -Rns --noconfirm linux-headers 2>/dev/null || true
+sudo rm -f /etc/mkinitcpio.d/linux.preset
+sudo rm -f /boot/EFI/Linux/arch-linux.efi
+echo "Vanilla kernel erased!"
