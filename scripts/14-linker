@@ -5,9 +5,10 @@ set -e
 
 # List of ignored files
 IGNORE=(
+    "Install"
     "scripts/*"
-    "README.md"
     "LICENSE"
+    "README.md"
 )
 
 # Ask git for the list of files
