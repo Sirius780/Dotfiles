@@ -6,6 +6,20 @@ input_path = '~/.config/matugen/templates/niri-colors.kdl'
 output_path = '~/.config/niri/colors.kdl'
 post_hook = 'niri msg action load-config-file'
 
+[templates.waybar]
+input_path = '~/.config/matugen/templates/waybar-colors.css'
+output_path = '~/.config/waybar/colors.css'
+post_hook = 'touch ~/.config/waybar/style.css'
+
+[templates.swaync]
+input_path = '~/.config/matugen/templates/swaync.css'
+output_path = '~/.config/swaync/colors.css'
+post_hook = 'swaync-client -rs'
+
+[templates.fuzzel]
+input_path = '~/.config/matugen/templates/fuzzel.ini'
+output_path = '~/.config/fuzzel/colors.ini'
+
 [templates.sysc_greet]
 input_path = '~/.config/matugen/templates/sysc-greeter.toml'
 output_path = '~/.cache/matugen/sysc-greet.toml'
@@ -61,15 +75,6 @@ colors_to_compare = [
 compare_to = "{{ colors.primary.default.hex }}"
 post_hook = 'nohup sudo -n papirus-folders -C {{ closest_color }} -u > /dev/null 2>&1 &'
 index = 1
-
-[templates.fuzzel]
-input_path = '~/.config/matugen/templates/fuzzel.ini'
-output_path = '~/.config/fuzzel/colors.ini'
-
-#[templates.swaync]
-#input_path = '~/.config/matugen/templates/swaync.css'
-#output_path = '~/.config/swaync/colors.css'
-#post_hook = 'swaync-client -rs'
 
 [templates.neovim]
 input_path = '~/.config/matugen/templates/nvim-colors.json'
