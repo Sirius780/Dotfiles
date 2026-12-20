@@ -1,0 +1,84 @@
+@import "colors.css";
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 14px;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+#custom-sep {
+  margin: 0px 16px;
+  color: @outline;
+  font-weight: bold;
+}
+
+window#waybar {
+  background: @surface;
+  color: @on_surface;
+  border: 2px solid @primary;
+  border-radius: 0px;
+}
+
+tooltip {
+  background: @surface_container;
+  color: @on_surface;
+  border: 1px solid @primary;
+  border-radius: 0;
+}
+
+#workspaces button:first-child {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  font-size: 0;
+  border: none;
+  background: transparent;
+}
+
+#workspaces button {
+  padding: 2px 16px;
+  margin: 0px 0px;
+  color: @outline;
+  background: transparent;
+  border-radius: 0px;
+}
+
+#workspaces button.active {
+  color: @on_surface;
+}
+
+#workspaces button.focused {
+  background: @primary;
+  color: @on_primary;
+}
+
+#workspaces button.urgent {
+  color: @error;
+}
+
+#window {
+  font-style: italic;
+  color: @on_surface;
+}
+
+#clock {
+  font-weight: bold;
+  color: @on_surface;
+}
+
+#custom-notification {
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+#pulseaudio {
+  font-weight: bold;
+}
+
+#tray {
+  font-weight: bold;
+  margin-right: 16px;
+}
