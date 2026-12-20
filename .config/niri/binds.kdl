@@ -28,7 +28,6 @@ binds {
     Mod+Alt+Right hotkey-overlay-title="Set Column Width" { set-column-width "+10%"; }
     Mod+Alt+Up hotkey-overlay-title="Set Window Height" { set-window-height "-10%"; }
     Mod+Backslash { toggle-window-floating; }
-    Mod+C { center-column; }
     Mod+Ctrl+F { expand-column-to-available-width; }
     Mod+Ctrl+Left { move-column-left; }
     Mod+Ctrl+Right { move-column-right; }
