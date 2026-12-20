@@ -25,6 +25,7 @@
 | **Terminal** | Foot |
 | **App Launcher** | Fuzzel |
 | **Notifications** | SwayNC |
+| **Panel** | Waybar |
 | **Theming** | Matugen & Matuwall (GTK 3/4, Qt5/Qt6, Papirus) |
 
 ## Applications & Utilities
