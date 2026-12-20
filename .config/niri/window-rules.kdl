@@ -44,6 +44,14 @@ window-rule {
     }
 }
 
+// Waybar apps
+window-rule {
+  match app-id="^blueman-manager$"
+  match app-id="^org.pulseaudio.pavucontrol$"
+  open-floating true
+    default-floating-position x=16 y=16 relative-to="top-right"
+}
+
 // ============================================================================
 // Per app settings
 // ============================================================================

@@ -16,8 +16,4 @@ layer-rule {
         softness 16
         spread 8
     }
-    background-effect {
-        blur true
-        xray false
-    }
 }
