@@ -35,11 +35,12 @@ window-rule {
 // Games/Proton
 window-rule {
     match app-id="^steam_app"
-    //variable-refresh-rate true
+    variable-refresh-rate true
     //variable-refresh-rate "fullscreen-only"
     open-fullscreen true
     open-floating false
     focus-ring {
+        width 2
         active-color "#ff0000"
     }
 }
