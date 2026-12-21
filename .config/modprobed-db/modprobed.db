@@ -90,6 +90,7 @@ nvme_keyring
 parport
 parport_pc
 pcspkr
+phylink
 phy_package
 ppdev
 r8169
