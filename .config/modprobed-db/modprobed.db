@@ -54,6 +54,7 @@ joydev
 k10temp
 kvm
 kvm_amd
+led_class_multicolor
 libphy
 loop
 lz4hc_compress
