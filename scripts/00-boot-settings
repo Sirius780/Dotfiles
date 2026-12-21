@@ -11,7 +11,7 @@ sudo mkdir -p /etc/kernel
 
 # Writes the system info into /etc/kernel/cmdline
 ROOT_UUID=$(findmnt -n -o UUID /)
-echo "root=UUID=${ROOT_UUID} zswap.enabled=0 rw rootflags=subvol=@ loglevel=3" | sudo tee /etc/kernel/cmdline > /dev/null
+echo "root=UUID=${ROOT_UUID} zswap.enabled=0 rw video=HDMI-A-1:1920x1080@100e rootflags=subvol=@ loglevel=3" | sudo tee /etc/kernel/cmdline > /dev/null
 
 # Configures systemd-boot
 sudo tee /boot/loader/loader.conf > /dev/null << 'EOF'
@@ -32,7 +32,7 @@ BINARIES=()
 FILES=()
 
 # Only works for amd and btrfs without LUKS
-HOOKS=(systemd autodetect microcode modconf kms block filesystems)
+HOOKS=(systemd autodetect microcode modconf block filesystems)
 
 # If you are using a slow drive change "cat" fot zstd
 COMPRESSION="cat"
