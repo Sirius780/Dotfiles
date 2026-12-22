@@ -63,10 +63,13 @@ PACKAGES=(
     "cliphist"
     "fuzzel"
     "gnome-disk-utility"
+    "hyprlock"
     "matugen"
     "niri"
+    "partitionmanager"
     "qtcurve"
     "stow"
+    "swayidle"
     "ttf-jetbrains-mono-nerd"
     "vimix-cursors"
 
