@@ -3,6 +3,7 @@ spawn-at-startup "waybar"
 spawn-at-startup "swaync"
 //spawn-at-startup "matuwall" "--restore"
 spawn-at-startup "swayidle" "-w"
+spawn-at-startup "wayland-pipewire-idle-inhibit"
 spawn-at-startup "sh" "-c" "wl-paste --watch cliphist store"
 spawn-at-startup "sh" "-c" "~/.config/fuzzel/fuzzel-polkit-agent"
 
