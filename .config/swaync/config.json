@@ -1,5 +1,4 @@
 {
-  "$schema": "/etc/xdg/swaync/configSchema.json",
   "ignore-gtk-theme": true,
   "positionX": "right",
   "positionY": "top",
@@ -68,6 +67,13 @@
           "label": "󰕾",
           "command": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
           "type": "toggle"
+        },
+        {
+          "label": "",
+          "type": "toggle",
+          "active": false,
+          "command": "sh -c 'if [ \"$SWAYNC_TOGGLE_STATE\" = \"true\" ]; then pkill -x swayidle; else setsid -f swayidle -w >/dev/null 2>&1; fi'",
+          "update-command": "sh -c 'pgrep -x swayidle >/dev/null && echo false || echo true'"
         },
         {
           "label": "󰂯",
