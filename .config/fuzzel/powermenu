@@ -6,7 +6,7 @@ case "$SELECCION" in
     *"Bloquear") pidof hyprlock || hyprlock & ;;
     *"Suspender") systemctl suspend ;;
     *"Cerrar sesión") niri msg action quit ;;
-    *"Reiniciar") systemctl reboot ;;
+    *"Reiniciar") systemctl reboot --boot-loader-menu=10 ;;
     *"Apagar") systemctl poweroff ;;
 esac
 
