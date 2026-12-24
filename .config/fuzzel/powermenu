@@ -5,7 +5,7 @@ SELECCION=$(printf " Bloquear\n Suspender\n Cerrar sesión\n Reinici
 case "$SELECCION" in
     *"Bloquear") pidof hyprlock || hyprlock & ;;
     *"Suspender") systemctl suspend ;;
-    *"Cerrar sesión") niri msg action quit ;;
+    *"Cerrar sesión") niri msg action quit --skip-confirmation ;;
     *"Reiniciar") systemctl reboot --boot-loader-menu=10 ;;
     *"Apagar") systemctl poweroff ;;
 esac
