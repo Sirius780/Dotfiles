@@ -29,4 +29,12 @@ cat << EOF > ~/.config/git/config
   gpgsign = true
 EOF
 
+cat << EOF > ~/.ssh/config
+Host *
+    AddKeysToAgent yes
+    IdentityFile ~/.ssh/github
+EOF
+
+systemctl --user enable --now gcr-ssh-agent.socket
+
 printf "\nPublic key ready to upload\n\n%s\n\n\n" "$(cat ~/.ssh/github.pub)"
