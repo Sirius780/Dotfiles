@@ -42,7 +42,7 @@ Dotfiles/
 ├── .config/        # Window manager and application configs
 ├── .local/share/   # Local themes and Matugen templates
 ├── scripts/        # Modular setup & optimization scripts (00 to 15)
-└── Install         # Main deployment entry point
+└── Install         # Installer script
 ```
 
 ### Modular Scripts Overview
