@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+
+# Stops the script if it fails
+set -e
+
+mkdir -p ~/.config/git
+touch ~/.config/git/config
+
+read -p "Name for Git: " git_name
+read -p "Email for Git: " git_email
+
+ssh-keygen -q -t ed25519 -C "$git_email" -f ~/.ssh/github
+echo "$git_email $(cat ~/.ssh/github.pub)" > ~/.ssh/allowed_signers
+
+cat << EOF > ~/.config/git/config
+[user]
+  name = $git_name
+  email = $git_email
+  signingkey = ~/.ssh/github.pub
+[credential]
+  helper = /usr/lib/git-core/git-credential-libsecret
+[init]
+  defaultObjectFormat = sha256
+[gpg]
+  format = ssh
+[gpg "ssh"]
+  allowedSignersFile = ~/.ssh/allowed_signers
+[commit]
+  gpgsign = true
+EOF
+
+printf "\nPublic key ready to upload\n\n%s\n\n\n" "$(cat ~/.ssh/github.pub)"

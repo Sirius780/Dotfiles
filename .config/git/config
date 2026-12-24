@@ -1,5 +1,14 @@
 [user]
-	email = sirius708@proton.me
-	name = sirius780
+  name = Sirius780
+  email = Sirius708@proton.me
+  signingkey = ~/.ssh/github.pub
 [credential]
-	helper = /usr/lib/git-core/git-credential-libsecret
+  helper = /usr/lib/git-core/git-credential-libsecret
+[init]
+  defaultObjectFormat = sha256
+[gpg]
+  format = ssh
+[gpg "ssh"]
+  allowedSignersFile = ~/.ssh/allowed_signers
+[commit]
+  gpgsign = true
