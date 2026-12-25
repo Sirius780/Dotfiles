@@ -72,6 +72,8 @@ PACKAGES=(
     "vimix-cursors"
 
     # Neovim
+    "pyright"
+    "ruff"
     "tree-sitter-cli"
 )
 
