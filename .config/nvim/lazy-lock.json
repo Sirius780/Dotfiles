@@ -12,7 +12,7 @@
   "matugen.nvim": { "branch": "main", "commit": "3801793611fb7b7166894bf0b30f8144d916f1ff" },
   "neo-tree.nvim": { "branch": "v3.x", "commit": "1a14083046d96e88e361d1da00761c40d45012f3" },
   "nui.nvim": { "branch": "main", "commit": "10fc361835c856ba4233ef5ea135b919bf3dce97" },
-  "nvim-lspconfig": { "branch": "master", "commit": "7a253809d86cb404ca0d9047882fef8f5254350e" },
+  "nvim-lspconfig": { "branch": "master", "commit": "f8af3741eff36b4034edcf7f624e461ce3e0d055" },
   "nvim-treesitter": { "branch": "main", "commit": "e5761b293d91875585ff3d96b60fb9d7d778d30a" },
   "nvim-web-devicons": { "branch": "master", "commit": "a4ae0b8c865d28e45eb364168ec0548cc54ab82b" },
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
