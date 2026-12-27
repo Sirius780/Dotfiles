@@ -10,12 +10,36 @@ return {
     lazy = false,
     priority = 1000,
     config = function()
+      -- 1. Set the exact order in which themes appear in the picker
+      local theme_order = {
+        "matugen",
+        "catppuccin",
+        "tokyonight",
+        "gruvbox",
+        "kanagawa",
+        "rosepine",
+      }
+
       local state_file = vim.fn.stdpath("state") .. "/syntax_theme.txt"
       local ok_read, saved = pcall(vim.fn.readfile, state_file)
-      local current_theme = (ok_read and saved[1] ~= "") and saved[1] or "catppuccin"
+      local current_theme = (ok_read and saved[1] ~= "") and saved[1] or theme_order[1]
 
-      -- 1. Syntax color palettes
+      -- 2. Syntax color palettes
       local palettes = {
+        matugen = function()
+          local ok, raw = pcall(vim.fn.readfile, vim.fn.expand("~/.cache/matugen/nvim-colors.json"))
+          if not ok then
+            return nil
+          end
+          local c = vim.json.decode(table.concat(raw, "\n"))
+          return {
+            kw = c.primary, fn = c.tertiary, str = c.secondary, typ = c.inverse_primary,
+            num = c.error, mod = c.tertiary_fixed_dim, param = c.secondary_fixed_dim, prop = c.primary_fixed_dim,
+            var = c.on_surface, op = c.on_surface_variant, punct = c.outline, comment = c.outline,
+            ret = c.error,
+          }
+        end,
+
         catppuccin = function()
           local c = require("catppuccin.palettes").get_palette("mocha")
           return {
@@ -67,7 +91,7 @@ return {
         end,
       }
 
-      -- 2. Transparent UI groups
+      -- 3. Transparent UI groups
       local transparent_groups = {
         "Normal", "NormalNC", "NormalFloat", "FloatBorder", "SignColumn", "EndOfBuffer",
         "NeoTreeNormal", "NeoTreeNormalNC", "NeoTreeEndOfBuffer",
@@ -84,11 +108,14 @@ return {
         end
       end
 
-      -- 3. Apply transparency and syntax highlights
+      -- 4. Apply transparency and syntax highlights
       local function apply_theme()
         set_hl_batch(transparent_groups, { bg = "none" })
 
         local loader = palettes[current_theme]
+        if not loader then
+          return
+        end
         local ok, p = pcall(loader)
         if not ok or not p then
           return
@@ -117,12 +144,9 @@ return {
         set_hl_batch({ "@comment" }, { fg = p.comment, italic = true })
       end
 
-      -- 4. Interactive theme picker and persistence
+      -- 5. Interactive theme picker and persistence
       local function open_theme_selector()
-        local options = vim.tbl_keys(palettes)
-        table.sort(options)
-
-        vim.ui.select(options, { prompt = "Select syntax theme:" }, function(choice)
+        vim.ui.select(theme_order, { prompt = "Select syntax theme:" }, function(choice)
           if not choice then
             return
           end
@@ -149,3 +173,4 @@ return {
     end,
   },
 }
+
