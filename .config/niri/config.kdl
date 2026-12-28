@@ -22,4 +22,6 @@ include "env.kdl" optional=true
 include "window-rules.kdl" optional=true
 include "layer-rules.kdl" optional=true
 
+include "dms/binds.kdl"
+
 screenshot-path "~/Imágenes/niri/Screenshot from %Y-%m-%d %H-%M-%S.png"
