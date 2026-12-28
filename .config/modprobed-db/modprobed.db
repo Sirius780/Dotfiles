@@ -6,8 +6,8 @@ aesni_intel
 af_alg
 algif_hash
 algif_skcipher
-amd_pmc
 amdgpu
+amd_pmc
 amdxcp
 asn1_encoder
 bluetooth
@@ -92,8 +92,8 @@ nvme_keyring
 parport
 parport_pc
 pcspkr
-phy_package
 phylink
+phy_package
 ppdev
 psmouse
 r8169
@@ -139,12 +139,12 @@ video
 wireguard
 wmi
 wmi_bmof
-x_tables
 xpad
-xt_MASQUERADE
+x_tables
 xt_connmark
 xt_conntrack
 xt_mark
-xt_tcpudp
+xt_MASQUERADE
 xts
+xt_tcpudp
 zram
