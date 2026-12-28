@@ -46,16 +46,17 @@ export _makenconfig="no"
 export _localmodcfg="yes"
 export _localmodcfg_path="$HOME/.config/modprobed-db/modprobed.db"
 
-# === VRR HDMI ===
+# === INICIO PARCHE VRR HDMI ===
 echo "Preparing sources and patching amdgpu HDMI VRR..."
 yes "" | makepkg --nobuild --noconfirm
 
-patch -d src/cachyos-*/ -p1 -l --fuzz=3 << 'EOF'
+patch -d src/cachyos-*/ -p1 --fuzz=0 << 'EOF'
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -3965,5 +3965,12 @@
+@@ -3958,6 +3958,13 @@
  		amdgpu_dm_connector->dc_link->replay_settings.replay_feature_enabled = false;
  	}
+ 
 +	if (connector->connector_type == DRM_MODE_CONNECTOR_HDMIA &&
 +	    amdgpu_dm_connector->min_vfreq && amdgpu_dm_connector->max_vfreq &&
 +	    amdgpu_dm_connector->max_vfreq - amdgpu_dm_connector->min_vfreq > 10) {
@@ -65,9 +66,9 @@ patch -d src/cachyos-*/ -p1 -l --fuzz=3 << 'EOF'
 +	}
  	if (connector->vrr_capable_property)
  		drm_connector_set_vrr_capable_property(connector,
- 		       freesync_capable);
+ 						       freesync_capable);
 EOF
-# === VRR HDMI ===
+# === FIN PARCHE VRR HDMI ===
 
 # Compiles the kernel in the background while keeping sudo alive in the main process
 echo "Compiling kernel..."
