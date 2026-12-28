@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -e
+
+echo "==> Actualizando mirrors de Arch Linux (España/Europa)..."
+sudo reflector --country Spain,France,Germany --latest 10 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
+
+if command -v cachyos-rate-mirrors &> /dev/null; then
+    echo "==> Actualizando mirrors de CachyOS..."
+    sudo cachyos-rate-mirrors
+else
+    echo "Aviso: cachyos-rate-mirrors no está instalado, omitiendo..."
+fi
+
+echo "==> Sincronizando bases de datos de pacman..."
+sudo pacman -Syy
+
+echo "¡Listo! Ya puedes ejecutar 'sudo pacman -Syu' a máxima velocidad."
+
