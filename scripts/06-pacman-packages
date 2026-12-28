@@ -43,6 +43,7 @@ PACKAGES=(
     # Explorer
     "ffmpegthumbnailer"
     "file-roller"
+    "gnome-disk-utility"
     "gvfs"
     "poppler-glib"
     "thunar"
