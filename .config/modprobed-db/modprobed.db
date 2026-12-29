@@ -7,8 +7,8 @@ af_alg
 algif_hash
 algif_skcipher
 amd64_edac
-amdgpu
 amd_pmc
+amdgpu
 amdxcp
 asn1_encoder
 bluetooth
@@ -96,8 +96,8 @@ nvme_keyring
 parport
 parport_pc
 pcspkr
-phylink
 phy_package
+phylink
 ppdev
 psmouse
 r8169
@@ -144,12 +144,12 @@ vsock
 wireguard
 wmi
 wmi_bmof
-xpad
 x_tables
+xpad
+xt_MASQUERADE
 xt_connmark
 xt_conntrack
 xt_mark
-xt_MASQUERADE
-xts
 xt_tcpudp
+xts
 zram
