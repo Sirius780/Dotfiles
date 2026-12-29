@@ -32,6 +32,7 @@ PACKAGES=(
 
     # User apps
     "discord"
+    "mission-center"
     "mpv"
     "proton-vpn-gtk-app"
     "qbittorrent"

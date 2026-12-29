@@ -6,6 +6,7 @@ aesni_intel
 af_alg
 algif_hash
 algif_skcipher
+amd64_edac
 amdgpu
 amd_pmc
 amdxcp
@@ -35,6 +36,7 @@ encrypted_keys
 exfat
 fat
 ff_memless
+fjes
 gf128mul
 gigabyte_wmi
 gpio_amdpt
@@ -44,6 +46,7 @@ hid_microsoft
 hid_nintendo
 hid_playstation
 hid_sony
+hwmon_vid
 i2c_algo_bit
 i2c_dev
 i2c_piix4
@@ -52,6 +55,7 @@ intel_rapl_common
 intel_rapl_msr
 ip6_udp_tunnel
 irqbypass
+it87
 joydev
 k10temp
 kvm
@@ -136,6 +140,7 @@ uvcvideo
 v4l2loopback
 vfat
 video
+vsock
 wireguard
 wmi
 wmi_bmof
