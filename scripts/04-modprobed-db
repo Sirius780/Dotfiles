@@ -6,14 +6,14 @@ set -e
 # Installing modprobed-db
 sudo pacman -S --needed --noconfirm modprobed-db
 
-# Registers every kernel module that loads succesfully into modprobed-db
+# Registers every kernel module that loads successfully into modprobed-db (serialized with flock)
 sudo tee /etc/udev/rules.d/99-modprobed-db.rules > /dev/null << 'EOF'
 ### Config written by sirius708@proton.me
-ACTION=="add", SUBSYSTEM=="module", RUN+="/usr/bin/bash -c 'USER=$$(loginctl list-users --no-legend | awk \"{print \$$2; exit}\"); [ -n \"$$USER\" ] && runuser -u \"$$USER\" -- /usr/bin/modprobed-db store'"
+ACTION=="add", SUBSYSTEM=="module", RUN+="/usr/bin/flock -x /run/modprobed-db.lock /usr/bin/runuser -u sirius -- /usr/bin/modprobed-db store"
 EOF
 sudo udevadm control --reload-rules
 
-# Registers every kernel module that fails to load in modprobed-db
+# Registers every kernel module that fails to load in modprobed-db (serialized with the same flock)
 sudo tee /usr/local/bin/modprobe > /dev/null << 'EOF'
 #!/usr/bin/env bash
 ### Config written by sirius708@proton.me
@@ -22,20 +22,24 @@ sudo tee /usr/local/bin/modprobe > /dev/null << 'EOF'
 STATUS=$?
 
 if [ $STATUS -ne 0 ]; then
-    ACTIVE_USER=$(loginctl list-users --no-legend 2>/dev/null | awk '$1 >= 1000 {print $2; exit}')
-    [ -z "$ACTIVE_USER" ] && ACTIVE_USER="${SUDO_USER:-$USER}"
-    USER_HOME=$(getent passwd "$ACTIVE_USER" | cut -d: -f6)
-    DB_PATH="$USER_HOME/.config/modprobed-db/modprobed.db"
+    DB_PATH="/home/sirius/.config/modprobed-db/modprobed.db"
+    LOCK_FILE="/run/modprobed-db.lock"
 
     if [ -f "$DB_PATH" ]; then
-        for arg in "$@"; do
-            if [[ "$arg" != -* && "$arg" != *=* ]]; then
-                if ! grep -qxF "$arg" "$DB_PATH" 2>/dev/null; then
-                    echo "$arg" >> "$DB_PATH"
-                    chown "$ACTIVE_USER":"$ACTIVE_USER" "$DB_PATH" 2>/dev/null
+        (
+            flock -x 200
+            for arg in "$@"; do
+                # Ignore flags, parameters, modalias strings, and generic kernel aliases
+                if [[ "$arg" != -* && "$arg" != *=* && "$arg" != *:* && "$arg" != char-major-* && "$arg" != block-major-* && "$arg" != net-pf-* ]]; then
+                    # Normalize hyphens to underscores to match /proc/modules and modprobed-db format
+                    CLEAN_MOD="${arg//-/_}"
+                    if ! grep -qxF "$CLEAN_MOD" "$DB_PATH" 2>/dev/null; then
+                        echo "$CLEAN_MOD" >> "$DB_PATH"
+                        chown sirius:sirius "$DB_PATH" 2>/dev/null
+                    fi
                 fi
-            fi
-        done
+            done
+        ) 200>"$LOCK_FILE"
     fi
 fi
 
