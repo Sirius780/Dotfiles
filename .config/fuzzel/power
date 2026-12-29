@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+SELECCION=$(printf " Bloquear\n Suspender\n Cerrar sesión\n Reiniciar\n Apagar" | fuzzel --dmenu -l 5 -p "󰣇 Sesión ❯ ")
+
+case "$SELECCION" in
+    *"Bloquear") pidof hyprlock || hyprlock & ;;
+    *"Suspender") systemctl suspend ;;
+    *"Cerrar sesión") niri msg action quit --skip-confirmation ;;
+    *"Reiniciar") systemctl reboot ;;
+    *"Apagar") systemctl poweroff ;;
+esac

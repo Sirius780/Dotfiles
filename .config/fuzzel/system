@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+SELECCION=$(printf " Sesión\n Kernel" | fuzzel --dmenu -l 2 -p "󰣇 Sistema ❯ ")
+
+case "$SELECCION" in
+    *"Sesión") ~/Dotfiles/.config/fuzzel/power ;;
+    *"Kernel") ~/Dotfiles/.config/fuzzel/kernels ;;
+esac
