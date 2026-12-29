@@ -3,7 +3,7 @@
 SELECCION=$(printf " Cachyos Kernel\n EAC\n" | fuzzel --dmenu -l 3 -p "󰣇 Kernel ❯ ")
 
 case "$SELECCION" in
-    *"test sudo") pkexec bootctl set-oneshot arch-linux-cachyos.efi && systemctl reboot ;;
+    *"Cachyos Kernel") pkexec bootctl set-oneshot arch-linux-cachyos.efi && systemctl reboot ;;
     *"EAC") ;;
     *"Tempesta") ;;
 esac
