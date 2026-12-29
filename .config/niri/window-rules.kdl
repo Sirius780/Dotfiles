@@ -18,6 +18,8 @@ window-rule {
 window-rule {
   match app-id="^zen$"
   match app-id="^discord$"
+  match app-id="^sonora$"
+  match app-id="faugus"
   open-maximized true
 }
 
