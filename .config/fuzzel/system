@@ -3,6 +3,6 @@
 SELECCION=$(printf " Sesión\n Kernel" | fuzzel --dmenu -l 2 -p "󰣇 Sistema ❯ ")
 
 case "$SELECCION" in
-    *"Sesión") ~/Dotfiles/.config/fuzzel/power ;;
-    *"Kernel") ~/Dotfiles/.config/fuzzel/kernels ;;
+    *"Sesión") ~/.config/fuzzel/power ;;
+    *"Kernel") ~/.config/fuzzel/kernels ;;
 esac
