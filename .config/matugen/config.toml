@@ -83,7 +83,7 @@ index = 1
 [templates.neovim]
 input_path = '~/.config/matugen/templates/nvim-colors.json'
 output_path = '~/.cache/matugen/nvim-colors.json'
-post_hook = 'pkill -SIGUSR1 nvim'
+post_hook = 'pkill -SIGUSR1 nvim || true'
 
 [templates.freesmlauncher]
 input_path = '~/.config/matugen/templates/freesmlauncher.json'
