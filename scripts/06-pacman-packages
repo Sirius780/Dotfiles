@@ -63,6 +63,7 @@ PACKAGES=(
     "cliphist"
     "fuzzel"
     "hyprlock"
+    "gnome-keyring"
     "matugen"
     "neovim"
     "niri"
