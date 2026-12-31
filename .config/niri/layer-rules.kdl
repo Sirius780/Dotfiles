@@ -3,12 +3,6 @@ layer-rule {
     place-within-backdrop true
 }
 
-// BORRAR AL DEJAR DE USAR DANK SHELL
-layer-rule {
-    match namespace="^quickshell"
-    opacity 0.0
-}
-
 layer-rule {
     match namespace="^launcher$"
     shadow {

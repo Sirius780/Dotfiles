@@ -5,8 +5,8 @@ layout {
     }
     shadow {
         on
-	softness 16
-	spread 8
+        softness 16
+        spread 8
     }
     gaps 16
     always-center-single-column
